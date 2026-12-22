@@ -1,0 +1,71 @@
+name: Build unsigned IPA
+
+# Only manual trigger: after you fork/copy this file to the default branch,
+# go to the Actions tab -> "Build unsigned IPA" -> Run workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ipa:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Build unsigned archive
+        working-directory: apple
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project Tether.xcodeproj \
+            -scheme Tether \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Tether.xcarchive" \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            archive 2>&1 | tee "$RUNNER_TEMP/xcodebuild.log"
+
+      - name: Package unsigned .ipa
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/Tether.xcarchive/Products/Applications/Tether.app"
+          if [ ! -d "$APP" ]; then
+            echo "Tether.app not found in archive:"
+            find "$RUNNER_TEMP/Tether.xcarchive" -maxdepth 4
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/Payload"
+          cp -R "$APP" "$RUNNER_TEMP/Payload/"
+          cd "$RUNNER_TEMP"
+          /usr/bin/zip -qry Tether-unsigned.ipa Payload
+          ls -lh Tether-unsigned.ipa
+          shasum -a 256 Tether-unsigned.ipa
+
+      - name: Upload IPA artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tether-unsigned-ipa
+          path: ${{ runner.temp }}/Tether-unsigned.ipa
+          if-no-files-found: error
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: ${{ runner.temp }}/xcodebuild.log
+          if-no-files-found: ignore
