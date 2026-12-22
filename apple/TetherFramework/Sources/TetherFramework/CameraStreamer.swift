@@ -139,11 +139,11 @@ public final class CameraStreamer: NSObject {
             if let data, !data.isEmpty {
                 let line = data.prefix { $0 != 0x0A }
                 let reply = try? JSONDecoder().decode(TetherMessage.self, from: line)
-                self.fail(reply?.message ?? "The desktop refused the camera stream")
+                self.fail(reply?.message ?? "电脑端拒绝了摄像头串流")
             } else if let error {
                 self.fail(error.localizedDescription)
             } else if isComplete {
-                self.fail("The desktop ended the camera stream")
+                self.fail("电脑端结束了摄像头串流")
             }
         }
     }
@@ -158,7 +158,7 @@ public final class CameraStreamer: NSObject {
               session.canAddInput(input)
         else {
             session.commitConfiguration()
-            fail("Camera unavailable")
+            fail("相机不可用")
             return
         }
         session.addInput(input)
@@ -321,7 +321,7 @@ extension CameraStreamer: AVCaptureVideoDataOutputSampleBufferDelegate {
             encoder = makeEncoder(width: Int32(max(w, h)), height: Int32(min(w, h)))
         }
         guard let encoder, let fitter else {
-            fail("H.264 encoder unavailable")
+            fail("H.264 编码器不可用")
             return
         }
         guard let fitted = fitter.fit(image, rotation: captureAngle) else { return }

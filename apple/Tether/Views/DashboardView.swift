@@ -54,7 +54,7 @@ struct DashboardView: View {
                             Image(systemName: "xmark.circle.fill")
                                 .foregroundStyle(.secondary)
                         }
-                        .accessibilityLabel("Disconnect")
+                        .accessibilityLabel("断开连接")
                     } else {
                         Button {
                             showManualConnect.toggle()
@@ -62,7 +62,7 @@ struct DashboardView: View {
                             Image(systemName: "network")
                                 .foregroundStyle(.teal)
                         }
-                        .accessibilityLabel("Connect Manually")
+                        .accessibilityLabel("手动连接")
                     }
                 }
             }
@@ -99,7 +99,7 @@ struct DashboardView: View {
 
                     ConnectionStatusView(state: viewModel.appState)
                 } else {
-                    Text("No Connection")
+                    Text("未连接")
                         .font(.title2.weight(.semibold))
 
                     ConnectionStatusView(state: viewModel.appState)
@@ -109,7 +109,7 @@ struct DashboardView: View {
             // Fingerprint
             if !viewModel.certificateManager.myFingerprint.isEmpty {
                 VStack(spacing: 4) {
-                    Text("Your Fingerprint")
+                    Text("你的指纹")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                         .textCase(.uppercase)
@@ -157,13 +157,13 @@ struct DashboardView: View {
 
     private var quickActions: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Quick Actions")
+            Text("快捷操作")
                 .font(.headline)
                 .foregroundStyle(.secondary)
 
             HStack(spacing: 12) {
                 actionButton(
-                    title: "Send Clipboard",
+                    title: "发送剪贴板",
                     icon: "doc.on.clipboard.fill",
                     color: .teal
                 ) {
@@ -171,7 +171,7 @@ struct DashboardView: View {
                 }
 
                 actionButton(
-                    title: "Get Clipboard",
+                    title: "获取剪贴板",
                     icon: "arrow.down.doc.fill",
                     color: .indigo
                 ) {
@@ -191,21 +191,21 @@ struct DashboardView: View {
                     .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Receive while Tether is closed")
+                    Text("Tether 关闭时也能接收")
                         .font(.subheadline.weight(.semibold))
-                    Text("Get files and clipboard from your computer, even when closed.")
+                    Text("即使 Tether 已关闭，也能接收电脑发来的文件和剪贴板。")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             }
 
             HStack {
-                Button("Not Now") {
+                Button("以后再说") {
                     viewModel.dismissBackgroundDeliveryNudge()
                 }
                 .buttonStyle(.bordered)
 
-                Button("Turn On") {
+                Button("开启") {
                     viewModel.backgroundDelivery = true
                 }
                 .buttonStyle(.borderedProminent)
@@ -247,7 +247,7 @@ struct DashboardView: View {
     private var discoveredHostsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Discovered Devices")
+                Text("发现的设备")
                     .font(.headline)
                     .foregroundStyle(.secondary)
 
@@ -266,12 +266,12 @@ struct DashboardView: View {
                         .foregroundStyle(.tertiary)
                         .accessibilityHidden(true)
 
-                    Text("Searching for tetherd on your network…")
+                    Text("正在你的网络上搜索 tetherd…")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
 
-                    Text("Make sure tetherd is running on your Linux machine.")
+                    Text("请确认你的 Linux 电脑上正在运行 tetherd。")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -308,7 +308,7 @@ struct DashboardView: View {
                                 Image(systemName: "checkmark.shield.fill")
                                     .foregroundStyle(.green)
                                     .font(.subheadline)
-                                    .accessibilityLabel("Paired")
+                                    .accessibilityLabel("已配对")
                             }
 
                             Image(systemName: "chevron.right")
@@ -330,17 +330,17 @@ struct DashboardView: View {
     private var manualConnectSheet: some View {
         NavigationStack {
             Form {
-                Section("Host") {
-                    TextField("Host or IP", text: $manualHost)
+                Section("主机") {
+                    TextField("主机或 IP", text: $manualHost)
                         .urlInput()
                         .autocorrectionDisabled()
 
-                    TextField("Port", text: $manualPort)
+                    TextField("端口", text: $manualPort)
                         .numberInput()
                 }
 
                 Section {
-                    Button("Connect") {
+                    Button("连接") {
                         let port = UInt16(manualPort) ?? 5134
                         viewModel.connectTo(host: manualHost, port: port)
                         showManualConnect = false
@@ -350,11 +350,11 @@ struct DashboardView: View {
 
                 bluetoothSection
             }
-            .navigationTitle("Manual Connection")
+            .navigationTitle("手动连接")
             .inlineNavigationTitle()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { showManualConnect = false }
+                    Button("取消") { showManualConnect = false }
                 }
             }
         }
@@ -366,7 +366,7 @@ struct DashboardView: View {
         Section {
             Button(action: findOverBluetooth) {
                 HStack {
-                    Label("Find over Bluetooth", systemImage: "antenna.radiowaves.left.and.right")
+                    Label("通过蓝牙查找", systemImage: "antenna.radiowaves.left.and.right")
                     Spacer()
                     if bluetoothSearching {
                         ProgressView()
@@ -383,7 +383,7 @@ struct DashboardView: View {
             }
         } footer: {
             if bluetoothSearched && !bluetoothSearching && bluetoothHosts.isEmpty {
-                Text("No computer found. Pair this \(ThisDevice.name) with your computer in Bluetooth settings and make sure tetherd is running.")
+                Text("没有找到电脑。请在蓝牙设置里把这台 \(ThisDevice.name) 和电脑配对，并确认 tetherd 正在运行。")
             }
         }
     }

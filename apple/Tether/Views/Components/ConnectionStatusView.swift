@@ -53,11 +53,11 @@ struct ConnectionStatusView: View {
 
     private var statusText: LocalizedStringKey {
         switch state {
-        case .connected: "Connected"
-        case .connecting: "Connecting…"
-        case .pairing: "Pairing…"
-        case .discovering: "Searching…"
-        case .disconnected: "Disconnected"
+        case .connected: "已连接"
+        case .connecting: "连接中…"
+        case .pairing: "配对中…"
+        case .discovering: "搜索中…"
+        case .disconnected: "未连接"
         }
     }
 

@@ -9,13 +9,13 @@
 		<string>_tether._tcp</string>
 	</array>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Used to find your computer over Bluetooth when the local network hides it, and to receive files and clipboard from it in the background.</string>
+	<string>用于在局域网隐藏电脑时通过蓝牙找到它，并在后台从电脑接收文件和剪贴板。</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Used to stream the camera to your desktop as a webcam.</string>
+	<string>用于把摄像头画面串流到电脑，作为电脑的摄像头使用。</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Used to discover and connect to Tether services on your local network.</string>
+	<string>用于发现并连接局域网中的 Tether 服务。</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Used to send photos from your library to your desktop.</string>
+	<string>用于从相册发送照片到你的电脑。</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>bluetooth-central</string>

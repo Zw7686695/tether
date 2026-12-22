@@ -35,6 +35,6 @@
 		<string>_tether._tcp</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Used to send content to your Tether desktop.</string>
+	<string>用于把内容发送到你的 Tether 电脑端。</string>
 </dict>
 </plist>

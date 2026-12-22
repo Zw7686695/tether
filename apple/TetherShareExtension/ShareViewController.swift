@@ -12,7 +12,7 @@
 //    • Video/Contact/Audio/File (single item) → 📁 Send as File
 //    • Multiple items (Photos multi-select, etc.)   → 📁 Send N Files
 //
-//  With several paired hosts, a "To:" menu picks the destination device.
+//  With several paired hosts, a "发送到：" menu picks the destination device.
 //
 //  Every attachment on every input item is resolved (not just the first),
 //  so multi-select shares from Photos/Files aren't silently truncated.
@@ -335,7 +335,7 @@ private struct ShareSheetView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Cancel") { onCancel() }
+                    Button("取消") { onCancel() }
                         .foregroundStyle(.secondary)
                 }
                 ToolbarItem(placement: .principal) {
@@ -374,7 +374,7 @@ private struct ShareSheetView: View {
                 case .multiple(let items):
                     ActionButton(
                         icon: "arrow.up.doc.fill",
-                        label: "Send \(items.count) Files",
+                        label: "发送 \(items.count) 个文件",
                         subtitle: multiItemSummary(items),
                         color: Color(hue: 0.75, saturation: 0.7, brightness: 0.9)
                     ) {
@@ -382,7 +382,7 @@ private struct ShareSheetView: View {
                     }
 
                 case .unsupported:
-                    Text("This content type isn't supported by Tether.")
+                    Text("Tether 不支持这种内容类型。")
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                         .padding()
@@ -428,7 +428,7 @@ private struct ShareSheetView: View {
             Image(systemName: "desktopcomputer")
                 .foregroundStyle(.teal)
                 .accessibilityHidden(true)
-            Text("To:")
+            Text("发送到：")
                 .foregroundStyle(.secondary)
             Text(selectedTarget?.name ?? "")
                 .fontWeight(.semibold)
@@ -454,8 +454,8 @@ private struct ShareSheetView: View {
             if let url = Self.webURL(text) {
                 ActionButton(
                     icon: "safari",
-                    label: "Open on Desktop",
-                    subtitle: url.host() ?? "Opens in your default browser",
+                    label: "在电脑上打开",
+                    subtitle: url.host() ?? "用默认浏览器打开",
                     color: .blue
                 ) {
                     perform(.openUrl(url.absoluteString))
@@ -463,16 +463,16 @@ private struct ShareSheetView: View {
             }
             ActionButton(
                 icon: "clipboard",
-                label: "Send to Clipboard",
-                subtitle: "Sets your desktop clipboard",
+                label: "发送到剪贴板",
+                subtitle: "设置电脑的剪贴板",
                 color: .cyan
             ) {
                 perform(.clipboard(text))
             }
             ActionButton(
                 icon: "key.fill",
-                label: "Send as OTP",
-                subtitle: "Stores in the Tether OTP vault",
+                label: "作为验证码发送",
+                subtitle: "存入 Tether 验证码保险库",
                 color: Color(hue: 0.15, saturation: 0.8, brightness: colorScheme == .dark ? 0.9 : 0.7)
             ) {
                 perform(.otp(text, source: "iPhone Share"))
@@ -482,22 +482,22 @@ private struct ShareSheetView: View {
             if UTType(filenameExtension: (filename as NSString).pathExtension)?.conforms(to: .image) == true {
                 ActionButton(
                     icon: "clipboard",
-                    label: "Copy to Clipboard",
-                    subtitle: "Paste the image on your desktop",
+                    label: "复制到剪贴板",
+                    subtitle: "把图片粘贴到电脑上",
                     color: .cyan
                 ) {
                     // The daemon only takes PNG; this also converts JPEG/HEIC.
                     if let png = UIImage(data: data)?.pngData() {
                         perform(.clipboardImage(png))
                     } else {
-                        resultMessage = "Couldn't read this image."
+                        resultMessage = "无法读取这张图片。"
                         didFail = true
                     }
                 }
             }
             ActionButton(
                 icon: "arrow.up.doc.fill",
-                label: "Send as File",
+                label: "作为文件发送",
                 subtitle: filename,
                 color: Color(hue: 0.75, saturation: 0.7, brightness: 0.9)
             ) {
@@ -532,7 +532,7 @@ private struct ShareSheetView: View {
                     .font(.largeTitle)
                     .foregroundStyle(.purple)
                     .accessibilityHidden(true)
-                Text("\(items.count) items")
+                Text("\(items.count) 个项目")
                     .font(.subheadline)
                     .foregroundStyle(.primary)
                 Text(multiItemSummary(items))
@@ -592,7 +592,7 @@ private struct ShareSheetView: View {
             }
         }
         let remainder = items.count - names.count
-        let suffix = remainder > 0 ? " +\(remainder) more" : ""
+        let suffix = remainder > 0 ? " 以及另外 \(remainder) 个" : ""
         return names.joined(separator: ", ") + suffix
     }
 
@@ -611,12 +611,12 @@ private struct ShareSheetView: View {
 
     private var sendingStatusText: String {
         if let progress {
-            return "Sending \(progress.completed) of \(progress.total)…"
+            return "正在发送 \(progress.completed) / \(progress.total)…"
         }
         if let name = selectedTarget?.name {
-            return "Connecting to \(name)…"
+            return "正在连接 \(name)…"
         }
-        return "Connecting to Tether..."
+        return "正在连接 Tether…"
     }
 
     private func resultView(message: String, failed: Bool) -> some View {
@@ -631,7 +631,7 @@ private struct ShareSheetView: View {
                 .foregroundStyle(.primary)
                 .padding(.horizontal)
             if failed {
-                Button("Close") { onCancel() }
+                Button("关闭") { onCancel() }
                     .buttonStyle(.borderedProminent)
                     .tint(.secondary)
             }
@@ -669,11 +669,11 @@ private struct ShareSheetView: View {
 
     private func successMessage(for payload: SharePayload) -> String {
         switch payload {
-        case .clipboard: return "Sent to clipboard ✓"
-        case .openUrl: return "Opened on desktop ✓"
-        case .otp: return "OTP stored in vault ✓"
-        case .file(_, let name): return "\(name) sent ✓"
-        case .clipboardImage: return "Copied to clipboard ✓"
+        case .clipboard: return "已发送到剪贴板 ✓"
+        case .openUrl: return "已在电脑上打开 ✓"
+        case .otp: return "验证码已存入保险库 ✓"
+        case .file(_, let name): return "已发送 \(name) ✓"
+        case .clipboardImage: return "已复制到剪贴板 ✓"
         }
     }
 
@@ -700,10 +700,10 @@ private struct ShareSheetView: View {
                 let total = results.count
 
                 if succeeded == total {
-                    resultMessage = "\(total) of \(total) sent ✓"
+                    resultMessage = "已发送 \(total) / \(total) ✓"
                     didFail = false
                 } else {
-                    resultMessage = "\(succeeded) of \(total) sent — \(total - succeeded) failed"
+                    resultMessage = "已发送 \(succeeded) / \(total) — \(total - succeeded) 个失败"
                     didFail = succeeded == 0
                 }
             }

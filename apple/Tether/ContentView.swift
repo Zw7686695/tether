@@ -15,25 +15,25 @@ struct ContentView: View {
         @Bindable var vm = viewModel
 
         TabView(selection: $vm.selectedTab) {
-            Tab("Dashboard", systemImage: "antenna.radiowaves.left.and.right", value: AppTab.dashboard) {
+            Tab("仪表盘", systemImage: "antenna.radiowaves.left.and.right", value: AppTab.dashboard) {
                 DashboardView()
             }
 
-            Tab("Clipboard", systemImage: "clipboard", value: AppTab.clipboard) {
+            Tab("剪贴板", systemImage: "clipboard", value: AppTab.clipboard) {
                 ClipboardView()
             }
 
-            Tab("Files", systemImage: "arrow.up.arrow.down", value: AppTab.files) {
+            Tab("文件", systemImage: "arrow.up.arrow.down", value: AppTab.files) {
                 FilesView()
             }
 
             #if os(iOS)
-            Tab("Camera", systemImage: "web.camera", value: AppTab.camera) {
+            Tab("相机", systemImage: "web.camera", value: AppTab.camera) {
                 CameraView()
             }
             #endif
 
-            Tab("Settings", systemImage: "gearshape", value: AppTab.settings) {
+            Tab("设置", systemImage: "gearshape", value: AppTab.settings) {
                 SettingsView()
             }
         }
@@ -44,11 +44,11 @@ struct ContentView: View {
                 .environment(viewModel)
                 .interactiveDismissDisabled()
         }
-        .alert("Error", isPresented: .init(
+        .alert("错误", isPresented: .init(
             get: { viewModel.errorMessage != nil },
             set: { if !$0 { vm.errorMessage = nil } }
         )) {
-            Button("OK") { vm.errorMessage = nil }
+            Button("好") { vm.errorMessage = nil }
         } message: {
             Text(viewModel.errorMessage ?? "")
         }

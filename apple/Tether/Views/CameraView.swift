@@ -19,15 +19,15 @@ struct CameraView: View {
         NavigationStack {
             Group {
                 if viewModel.appState != .connected {
-                    message("Connect to a device to use the camera")
+                    message("连接设备后才能使用相机")
                 } else if viewModel.daemonCameraPort == nil {
-                    message("This desktop's Tether does not support the camera")
+                    message("这台电脑上的 Tether 不支持摄像头")
                 } else {
                     streamView
                 }
             }
             .background(Color(.systemGroupedBackground))
-            .navigationTitle("Camera")
+            .navigationTitle("相机")
         }
         .onChange(of: viewModel.camera.isStreaming) { _, streaming in
             // The phone must stay awake and in front to keep streaming.
@@ -55,23 +55,23 @@ struct CameraView: View {
             .aspectRatio(16 / 9, contentMode: .fit)
             .background(Color.black)
             .clipShape(RoundedRectangle(cornerRadius: 12))
-            .accessibilityLabel("Camera preview")
+            .accessibilityLabel("相机预览")
     }
 
     @ViewBuilder
     private var controls: some View {
-        Picker("Camera", selection: $position) {
-            Text("Back").tag(AVCaptureDevice.Position.back)
-            Text("Front").tag(AVCaptureDevice.Position.front)
+        Picker("相机", selection: $position) {
+            Text("后置").tag(AVCaptureDevice.Position.back)
+            Text("前置").tag(AVCaptureDevice.Position.front)
         }
         .pickerStyle(.segmented)
         .disabled(viewModel.camera.isStreaming)
 
         if viewModel.camera.isStreaming {
-            Button("Stop", role: .destructive) { viewModel.camera.stop() }
+            Button("停止", role: .destructive) { viewModel.camera.stop() }
                 .buttonStyle(.borderedProminent)
         } else {
-            Button("Start Streaming") { viewModel.startCamera(position: position) }
+            Button("开始串流") { viewModel.startCamera(position: position) }
                 .buttonStyle(.borderedProminent)
         }
 
@@ -81,7 +81,7 @@ struct CameraView: View {
                 .foregroundStyle(.red)
         }
 
-        Text("Keep Tether open while streaming. On the desktop, pick the camera named after this phone.")
+        Text("串流时请保持 Tether 在前台。请在电脑端选择以这部手机命名的摄像头。")
             .font(.footnote)
             .foregroundStyle(.secondary)
             .multilineTextAlignment(.center)

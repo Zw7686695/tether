@@ -47,11 +47,11 @@ struct SettingsView: View {
                         .accessibilityHidden(true)
 
                         VStack(alignment: .leading, spacing: 2) {
-                            TextField("Device Name", text: Bindable(viewModel.certificateManager).localDeviceName)
+                            TextField("设备名称", text: Bindable(viewModel.certificateManager).localDeviceName)
                                 .font(.body.weight(.medium))
                                 .submitLabel(.done)
 
-                            Text("This device")
+                            Text("这台设备")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -59,7 +59,7 @@ struct SettingsView: View {
 
                     if !viewModel.certificateManager.myFingerprint.isEmpty {
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("TLS Fingerprint")
+                            Text("TLS 指纹")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
 
@@ -70,7 +70,7 @@ struct SettingsView: View {
                         }
                     }
                 } header: {
-                    Text("This Device")
+                    Text("这台设备")
                 }
 
                 // Paired Devices
@@ -84,7 +84,7 @@ struct SettingsView: View {
                                     .foregroundStyle(.tertiary)
                                     .accessibilityHidden(true)
 
-                                Text("No paired devices")
+                                Text("还没有已配对的设备")
                                     .font(.subheadline)
                                     .foregroundStyle(.secondary)
                             }
@@ -120,16 +120,16 @@ struct SettingsView: View {
                                     fingerprintToDelete = fingerprint
                                     showDeleteConfirm = true
                                 } label: {
-                                    Label("Unpair", systemImage: "trash")
+                                    Label("取消配对", systemImage: "trash")
                                 }
                             }
                         }
                     }
                 } header: {
-                    Text("Paired Devices")
+                    Text("已配对的设备")
                 } footer: {
                     if !viewModel.certificateManager.knownHosts.isEmpty {
-                        Text("Swipe left on a device to unpair it.")
+                        Text("在设备上向左滑动可取消配对。")
                     }
                 }
 
@@ -144,10 +144,10 @@ struct SettingsView: View {
                                 .accessibilityHidden(true)
                             
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Automatic Clipboard Sync")
+                                Text("自动同步剪贴板")
                                     .font(.body.weight(.medium))
                                 
-                                Text("Write remote updates to system pasteboard")
+                                Text("把远程更新写入系统剪贴板")
                                     .font(.caption2)
                                     .foregroundStyle(.secondary)
                             }
@@ -163,10 +163,10 @@ struct SettingsView: View {
                                 .accessibilityHidden(true)
 
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Share Copies Automatically")
+                                Text("自动共享复制的文本")
                                     .font(.body.weight(.medium))
 
-                                Text("Send what you copy here to the desktop")
+                                Text("把这里复制的内容发送到电脑")
                                     .font(.caption2)
                                     .foregroundStyle(.secondary)
                             }
@@ -181,7 +181,7 @@ struct SettingsView: View {
                                 .frame(width: 32)
                                 .accessibilityHidden(true)
 
-                            Text("Open at Login")
+                            Text("登录时打开")
                                 .font(.body.weight(.medium))
                         }
                     }
@@ -193,15 +193,15 @@ struct SettingsView: View {
                                 try SMAppService.mainApp.unregister()
                             }
                         } catch {
-                            viewModel.errorMessage = "Could not change Open at Login: \(error.localizedDescription)"
+                            viewModel.errorMessage = "无法更改“登录时打开”：\(error.localizedDescription)"
                         }
                     }
                     #endif
                 } header: {
-                    Text("Sync Settings")
+                    Text("同步设置")
                 } footer: {
                     #if os(macOS)
-                    Text("Copies from password managers are never shared.")
+                    Text("来自密码管理器的内容永远不会共享。")
                     #endif
                 }
 
@@ -216,10 +216,10 @@ struct SettingsView: View {
                                 .accessibilityHidden(true)
 
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Background Delivery")
+                                Text("后台接收")
                                     .font(.body.weight(.medium))
 
-                                Text("Receive files and clipboard while closed")
+                                Text("关闭 App 时也能接收文件和剪贴板")
                                     .font(.caption2)
                                     .foregroundStyle(.secondary)
                             }
@@ -242,27 +242,27 @@ struct SettingsView: View {
                                 .frame(width: 32)
                                 .accessibilityHidden(true)
 
-                            Text("Appearance")
+                            Text("外观")
                                 .font(.body.weight(.medium))
                         }
                     }
                 } header: {
-                    Text("Appearance")
+                    Text("外观")
                 } footer: {
-                    Text("Also applies to the Share extension.")
+                    Text("同样作用于分享扩展。")
                 }
 
                 // Connection
                 Section {
                     HStack {
-                        Text("Status")
+                        Text("状态")
                         Spacer()
                         ConnectionStatusView(state: viewModel.appState)
                     }
 
                     if !viewModel.connection.serverFingerprint.isEmpty {
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("Server Fingerprint")
+                            Text("服务器指纹")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
 
@@ -273,29 +273,29 @@ struct SettingsView: View {
                         }
                     }
                 } header: {
-                    Text("Connection")
+                    Text("连接")
                 }
 
                 // About
                 Section {
                     HStack {
-                        Text("Version")
+                        Text("版本")
                         Spacer()
                         Text(appVersion)
                             .foregroundStyle(.secondary)
                             .textSelection(.enabled)
                     }
 
-                    DisclosureGroup("Technical Details") {
+                    DisclosureGroup("技术细节") {
                         HStack {
-                            Text("Protocol")
+                            Text("协议")
                             Spacer()
                             Text("TCP + mTLS")
                                 .foregroundStyle(.secondary)
                         }
 
                         HStack {
-                            Text("Service Type")
+                            Text("服务类型")
                             Spacer()
                             Text("_tether._tcp")
                                 .font(.system(.body, design: .monospaced))
@@ -303,7 +303,7 @@ struct SettingsView: View {
                         }
 
                         HStack {
-                            Text("Daemon Port")
+                            Text("守护进程端口")
                             Spacer()
                             Text("5134")
                                 .font(.system(.body, design: .monospaced))
@@ -311,23 +311,23 @@ struct SettingsView: View {
                         }
                     }
                 } header: {
-                    Text("About")
+                    Text("关于")
                 }
             }
-            .navigationTitle("Settings")
+            .navigationTitle("设置")
             .confirmationDialog(
-                "Unpair Device",
+                "取消设备配对",
                 isPresented: $showDeleteConfirm,
                 titleVisibility: .visible
             ) {
-                Button("Unpair", role: .destructive) {
+                Button("取消配对", role: .destructive) {
                     if let fp = fingerprintToDelete {
                         viewModel.unpair(fingerprint: fp)
                     }
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("This device will need to be paired again to connect.")
+                Text("取消后，需要重新配对才能再次连接。")
             }
         }
     }
@@ -355,9 +355,9 @@ struct SettingsView: View {
 private extension AppearancePreference {
     var label: LocalizedStringKey {
         switch self {
-        case .system: "System"
-        case .light: "Light"
-        case .dark: "Dark"
+        case .system: "跟随系统"
+        case .light: "浅色"
+        case .dark: "深色"
         }
     }
 }

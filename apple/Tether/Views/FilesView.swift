@@ -26,7 +26,7 @@ struct FilesView: View {
                 }
             }
             .background(Color.groupedBackground)
-            .navigationTitle("Files")
+            .navigationTitle("文件")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     HStack(spacing: 16) {
@@ -36,21 +36,21 @@ struct FilesView: View {
                             Image(systemName: "folder")
                                 .foregroundStyle(.teal)
                         }
-                        .accessibilityLabel("Open Received Files")
+                        .accessibilityLabel("打开已接收的文件")
 
                         if viewModel.appState == .connected {
                             PhotosPicker(selection: $selectedPhotoItems, maxSelectionCount: 50, selectionBehavior: .ordered, matching: .images, preferredItemEncoding: .current) {
                                 Image(systemName: "photo.on.rectangle")
                                     .foregroundStyle(.teal)
                             }
-                            .accessibilityLabel("Send Photos")
+                            .accessibilityLabel("发送照片")
                             Button {
                                 showDocumentPicker = true
                             } label: {
                                 Image(systemName: "plus.circle.fill")
                                     .foregroundStyle(.teal)
                             }
-                            .accessibilityLabel("Send a File")
+                            .accessibilityLabel("发送文件")
                         }
                     }
                 }
@@ -64,7 +64,7 @@ struct FilesView: View {
                 case .success(let urls):
                     viewModel.sendFiles(urls: urls)
                 case .failure(let error):
-                    viewModel.errorMessage = "File selection failed: \(error.localizedDescription)"
+                    viewModel.errorMessage = "选择文件失败：\(error.localizedDescription)"
                 }
             }
             .dropDestination(for: URL.self) { urls, _ in
@@ -92,7 +92,7 @@ struct FilesView: View {
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
 
-            Text("Connect to a device to transfer files")
+            Text("连接设备后才能传输文件")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
@@ -131,11 +131,11 @@ struct FilesView: View {
                             .accessibilityHidden(true)
 
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Send a File")
+                                Text("发送文件")
                                     .font(.body.weight(.semibold))
                                     .foregroundStyle(.primary)
 
-                                Text("Transfer documents & archives")
+                                Text("传输文档和压缩包")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
@@ -173,11 +173,11 @@ struct FilesView: View {
                             .accessibilityHidden(true)
 
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Send Photos")
+                                Text("发送照片")
                                     .font(.body.weight(.semibold))
                                     .foregroundStyle(.primary)
 
-                                Text("Transfer from photo library")
+                                Text("从相册传输")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
@@ -198,7 +198,7 @@ struct FilesView: View {
                 // Active Transfers
                 if !viewModel.activeTransfers.isEmpty {
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("In Progress")
+                        Text("进行中")
                             .font(.headline)
                             .foregroundStyle(.secondary)
 
@@ -211,7 +211,7 @@ struct FilesView: View {
                 // Completed Transfers
                 if !viewModel.completedTransfers.isEmpty {
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Completed")
+                        Text("已完成")
                             .font(.headline)
                             .foregroundStyle(.secondary)
 
@@ -229,7 +229,7 @@ struct FilesView: View {
                             .foregroundStyle(.tertiary)
                             .accessibilityHidden(true)
 
-                        Text("No transfers yet")
+                        Text("还没有传输记录")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -257,7 +257,7 @@ struct FilesView: View {
                     .font(.subheadline.weight(.medium))
                     .lineLimit(1)
 
-                (transfer.direction == .incoming ? Text("Incoming to \(ThisDevice.name)") : Text("Outgoing to \(viewModel.peerKind.nameInSentence)"))
+                (transfer.direction == .incoming ? Text("正在接收至 \(ThisDevice.name)") : Text("正在发送至 \(viewModel.peerKind.nameInSentence)"))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
 
@@ -269,7 +269,7 @@ struct FilesView: View {
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 } else if transfer.failed {
-                    Text("Failed")
+                    Text("失败")
                         .font(.caption)
                         .foregroundStyle(.red)
                 } else {
@@ -335,13 +335,13 @@ struct FilesView: View {
     private func completedText(for transfer: FileTransfer) -> String {
         if transfer.direction == .incoming {
             #if os(macOS)
-            return String(localized: "Click to show in Finder • \(formatBytes(transfer.totalSize))")
+            return String(localized: "点击在访达中显示 • \(formatBytes(transfer.totalSize))")
             #else
-            return String(localized: "Tap to open • \(formatBytes(transfer.totalSize))")
+            return String(localized: "轻点打开 • \(formatBytes(transfer.totalSize))")
             #endif
         }
 
-        return String(localized: "Delivered • \(formatBytes(transfer.totalSize))")
+        return String(localized: "已送达 • \(formatBytes(transfer.totalSize))")
     }
 
     private func openFilesApp() {

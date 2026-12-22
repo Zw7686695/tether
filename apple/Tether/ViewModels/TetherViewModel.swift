@@ -48,7 +48,7 @@ enum PeerKind {
 
     var name: String {
         switch self {
-        case .desktop: "Desktop"
+        case .desktop: "电脑"
         case .phone: "iPhone"
         case .tablet: "iPad"
         }
@@ -56,7 +56,7 @@ enum PeerKind {
 
     // The name mid-sentence: "desktop", but still "iPhone".
     var nameInSentence: String {
-        self == .desktop ? "desktop" : name
+        self == .desktop ? "电脑" : name
     }
 
     var symbol: String {
@@ -272,7 +272,7 @@ final class TetherViewModel {
     }
 
     private var mainSender: Sender {
-        Sender(name: connectedDeviceName ?? "Desktop", kind: peerKind, connection: connection)
+        Sender(name: connectedDeviceName ?? "电脑", kind: peerKind, connection: connection)
     }
 
     private var incomingTransfers: [String: IncomingTransferBuffer] = [:]
@@ -412,7 +412,7 @@ final class TetherViewModel {
     // User-facing message when the TLS identity failed to bootstrap, including the
     // failing Keychain step when one was recorded.
     private var identityErrorMessage: String {
-        let base = "TLS identity not available. Unlock this device and try again."
+        let base = "TLS 身份不可用。请解锁这台设备后再试。"
         guard let detail = certificateManager.lastIdentityError else { return base }
         return "\(base) (\(detail))"
     }
@@ -485,7 +485,7 @@ final class TetherViewModel {
             return
         }
         guard let text, !text.isEmpty else {
-            errorMessage = "Clipboard is empty."
+            errorMessage = "剪贴板是空的。"
             return
         }
         sendClipboardText(text)
@@ -508,19 +508,19 @@ final class TetherViewModel {
     // Send PNG bytes to the daemon's clipboard as a file transfer tagged "set".
     private func sendClipboardImage(_ png: Data) {
         guard daemonSupportsClipboardImages else {
-            errorMessage = "Update Tether on your computer to send images."
+            errorMessage = "请更新电脑上的 Tether 以发送图片。"
             return
         }
         // Same cap the daemon enforces.
         guard png.count <= 32 * 1024 * 1024 else {
-            errorMessage = "Image is too large to send (32 MB max)."
+            errorMessage = "图片太大，无法发送（最大 32 MB）。"
             return
         }
         sendFile(data: png, filename: "clipboard.png", clipboard: "set")
         noteSynced(image: png)
 
         let size = ByteCountFormatter.string(fromByteCount: Int64(png.count), countStyle: .file)
-        let entry = ClipboardEntry(content: "Image, \(size)", timestamp: Date(), source: .local(certificateManager.localDeviceName), image: png)
+        let entry = ClipboardEntry(content: "图片，\(size)", timestamp: Date(), source: .local(certificateManager.localDeviceName), image: png)
         clipboardHistory.insert(entry, at: 0)
         if clipboardHistory.count > 50 {
             clipboardHistory = Array(clipboardHistory.prefix(50))
@@ -655,7 +655,7 @@ final class TetherViewModel {
             } catch {
                 await MainActor.run {
                     self.markTransferFailed(transferId)
-                    self.errorMessage = "File transfer error from daemon: \(error.localizedDescription)"
+                    self.errorMessage = "守护进程文件传输错误：\(error.localizedDescription)"
                 }
             }
         }
@@ -704,8 +704,8 @@ final class TetherViewModel {
 
             if failures > 0 {
                 let message = items.count == 1
-                    ? "Could not send \(items[0].filename)."
-                    : "\(failures) of \(items.count) files could not be sent."
+                    ? "无法发送 \(items[0].filename)。"
+                    : "有 \(failures) 个文件未能发送（共 \(items.count) 个）。"
                 await MainActor.run { self.errorMessage = message }
             }
         }
@@ -809,7 +809,7 @@ final class TetherViewModel {
                 self.autoConnectingFingerprint = nil
                 self.appState = .disconnected
                 if self.currentScenePhase == .active && !wasAutoReconnect {
-                    self.errorMessage = "Connection failed: \(msg)"
+                    self.errorMessage = "连接失败：\(msg)"
                 }
                 if self.currentScenePhase == .active {
                     self.scheduleAutoReconnectAttempt()
@@ -942,8 +942,8 @@ final class TetherViewModel {
                 showPairingSheet = true
                 // Another Tether app prompts its user and sends nothing until they answer.
                 // tetherd replaces this with pair_pending and its CLI hint.
-                let peerName = connectedDeviceName ?? "the other device"
-                pairingStatus = "Waiting for approval on \(peerName)...\n\nAccept the pairing request there to finish."
+                let peerName = connectedDeviceName ?? "另一台设备"
+                pairingStatus = "等待 \(peerName) 批准…\n\n请在对方设备上接受配对请求以完成配对。"
 
                 let deviceName = certificateManager.localDeviceName
                 connection.send(.pairRequest(deviceName: deviceName))
@@ -1154,14 +1154,14 @@ final class TetherViewModel {
             if let name = message.deviceName, !name.isEmpty {
                 connectedDeviceName = name
             }
-            pairingStatus = "Waiting for approval on your desktop...\n\nRun: tether --accept \(certificateManager.myFingerprint)"
+            pairingStatus = "等待你的电脑批准…\n\n请在电脑上运行：tether --accept \(certificateManager.myFingerprint)"
 
         case .pairRequest:
             if let targetName = message.deviceName {
                 connectedDeviceName = targetName
                 appState = .pairing
                 pairingIsInbound = true
-                pairingStatus = "\(targetName) wants to pair with this device."
+                pairingStatus = "\(targetName) 想与这台设备配对。"
                 showPairingSheet = true
             }
 
@@ -1190,7 +1190,7 @@ final class TetherViewModel {
                     completedTransfers.insert(transfer, at: 0)
                 } else {
                     activeTransfers[idx].failed = true
-                    errorMessage = "Your computer could not save \(activeTransfers[idx].filename)."
+                    errorMessage = "你的电脑无法保存 \(activeTransfers[idx].filename)。"
                 }
             }
 
@@ -1245,9 +1245,9 @@ final class TetherViewModel {
                 appState = .pairing
                 pairingIsInbound = false
                 showPairingSheet = true
-                pairingStatus = "Pairing request sent. Waiting for approval...\n\nRun: tether --accept \(certificateManager.myFingerprint)"
+                pairingStatus = "配对请求已发送，等待批准…\n\n请运行：tether --accept \(certificateManager.myFingerprint)"
             } else {
-                errorMessage = message.message ?? "Unknown error from daemon"
+                errorMessage = message.message ?? "守护进程返回未知错误"
             }
 
         default:
@@ -1276,7 +1276,7 @@ final class TetherViewModel {
         let serverFP = connection.serverFingerprint
         guard !serverFP.isEmpty else { return }
 
-        let name = connectedDeviceName ?? "Desktop"
+        let name = connectedDeviceName ?? "电脑"
         certificateManager.addKnownHost(fingerprint: serverFP, name: name)
 
         showPairingSheet = false
@@ -1308,7 +1308,7 @@ final class TetherViewModel {
         Task {
             // Without this, a denied permission surfaces as "Camera unavailable".
             guard await AVCaptureDevice.requestAccess(for: .video) else {
-                errorMessage = "Allow camera access for Tether in Settings to stream."
+                errorMessage = "请在“设置”中允许 Tether 使用相机后再串流。"
                 return
             }
             // The session may have dropped while the permission prompt was up.
@@ -1325,13 +1325,13 @@ final class TetherViewModel {
         if let kind = buffered.clipboard {
             guard Int64(buffered.data.count) == buffered.expectedSize, PlatformImage(data: buffered.data) != nil else {
                 buffered.sender.connection?.send(.fileStatus(transferId: transferId, success: false))
-                errorMessage = "Received a damaged clipboard image."
+                errorMessage = "收到的剪贴板图片已损坏。"
                 return
             }
             buffered.sender.connection?.send(.fileStatus(transferId: transferId, success: true))
             noteSynced(image: buffered.data)
             let size = ByteCountFormatter.string(fromByteCount: buffered.expectedSize, countStyle: .file)
-            recordRemoteClipboard("Image, \(size)", image: buffered.data, from: buffered.sender)
+            recordRemoteClipboard("图片，\(size)", image: buffered.data, from: buffered.sender)
             // "content" answers a manual request, so it always writes, like clipboard_content.
             if kind == "content" || autoSyncClipboard || buffered.sender.isShare {
                 Task { @MainActor in
@@ -1363,7 +1363,7 @@ final class TetherViewModel {
             if let idx = activeTransfers.firstIndex(where: { $0.id == transferId }) {
                 activeTransfers[idx].failed = true
             }
-            errorMessage = "Failed to save incoming file: \(error.localizedDescription)"
+            errorMessage = "保存接收到的文件失败：\(error.localizedDescription)"
         }
     }
 }

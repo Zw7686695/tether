@@ -20,7 +20,7 @@ struct ClipboardView: View {
                 }
             }
             .background(Color.groupedBackground)
-            .navigationTitle("Clipboard")
+            .navigationTitle("剪贴板")
         }
     }
 
@@ -35,7 +35,7 @@ struct ClipboardView: View {
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
 
-            Text("Connect to a device to sync clipboard")
+            Text("连接设备后才能同步剪贴板")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
@@ -52,8 +52,8 @@ struct ClipboardView: View {
                 // Action Buttons
                 HStack(spacing: 12) {
                     clipboardActionButton(
-                        title: "Send to \(viewModel.peerKind.name)",
-                        subtitle: "Copy \(ThisDevice.name) clipboard",
+                        title: "发送到\(viewModel.peerKind.name)",
+                        subtitle: "复制这台\(ThisDevice.name)的剪贴板",
                         icon: "arrow.up.circle.fill",
                         color: .teal
                     ) {
@@ -61,8 +61,8 @@ struct ClipboardView: View {
                     }
 
                     clipboardActionButton(
-                        title: "Get from \(viewModel.peerKind.name)",
-                        subtitle: "Fetch \(viewModel.peerKind.nameInSentence) clipboard",
+                        title: "从\(viewModel.peerKind.name)获取",
+                        subtitle: "获取\(viewModel.peerKind.nameInSentence)的剪贴板",
                         icon: "arrow.down.circle.fill",
                         color: .indigo
                     ) {
@@ -74,7 +74,7 @@ struct ClipboardView: View {
 
                 // History
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("History")
+                    Text("历史记录")
                         .font(.headline)
                         .foregroundStyle(.secondary)
                         .padding(.horizontal)
@@ -86,7 +86,7 @@ struct ClipboardView: View {
                                 .foregroundStyle(.tertiary)
                                 .accessibilityHidden(true)
 
-                            Text("No clipboard activity yet")
+                            Text("还没有剪贴板记录")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
@@ -196,7 +196,7 @@ struct ClipboardView: View {
             .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
         }
         .buttonStyle(.plain)
-        .accessibilityHint("Copies to this \(ThisDevice.name)'s clipboard")
+        .accessibilityHint("复制到这台\(ThisDevice.name)的剪贴板")
     }
 }
 

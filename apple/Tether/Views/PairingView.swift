@@ -48,11 +48,11 @@ struct PairingView: View {
 
                 // Status Text
                 VStack(spacing: 12) {
-                    Text("Device Pairing")
+                    Text("设备配对")
                         .font(.title2.weight(.bold))
 
                     (viewModel.pairingStatus.isEmpty
-                        ? Text("Initiating secure pairing…")
+                        ? Text("正在发起安全配对…")
                         : Text(viewModel.pairingStatus))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -63,7 +63,7 @@ struct PairingView: View {
                 // Fingerprint Display
                 if !viewModel.pairingIsInbound {
                     VStack(spacing: 8) {
-                        Text("Your Device Fingerprint")
+                        Text("你的设备指纹")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .textCase(.uppercase)
@@ -86,7 +86,7 @@ struct PairingView: View {
                         Button {
                             viewModel.acceptIncomingPairing()
                         } label: {
-                            Text("Accept")
+                            Text("接受")
                                 .font(.body.weight(.semibold))
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 14)
@@ -97,7 +97,7 @@ struct PairingView: View {
                         Button {
                             viewModel.rejectIncomingPairing()
                         } label: {
-                            Text("Reject")
+                            Text("拒绝")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
@@ -106,7 +106,7 @@ struct PairingView: View {
                             viewModel.disconnect()
                             viewModel.showPairingSheet = false
                         } label: {
-                            Text("Cancel")
+                            Text("取消")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }

@@ -283,8 +283,8 @@ final class BackgroundDelivery: NSObject {
     // One at a time: a newer copy replaces the older notification.
     private func postClipboard(from host: LanInfo) {
         let content = UNMutableNotificationContent()
-        content.title = "Clipboard from \(host.name)"
-        content.body = "Tap to copy"
+        content.title = "来自 \(host.name) 的剪贴板"
+        content.body = "轻点复制"
         content.threadIdentifier = Self.clipboardNotificationID
         content.userInfo = [Self.kindKey: Self.clipboardKind, Self.fingerprintKey: host.fp]
         post(content, id: Self.clipboardNotificationID)
@@ -293,8 +293,8 @@ final class BackgroundDelivery: NSObject {
     private func postReceived(_ files: [ReceivedFile], from host: LanInfo) {
         guard let first = files.first else { return }
         let content = UNMutableNotificationContent()
-        content.title = files.count == 1 ? "\(first.filename) received" : "\(files.count) files received"
-        content.body = "From \(host.name). Tap to open Files."
+        content.title = files.count == 1 ? "已收到 \(first.filename)" : "已收到 \(files.count) 个文件"
+        content.body = "来自 \(host.name)。轻点打开“文件”。"
         content.sound = .default
         content.userInfo = [Self.kindKey: Self.filesKind, Self.fingerprintKey: host.fp]
         post(content, id: "tether.files.\(UUID().uuidString)")

@@ -14,25 +14,25 @@ struct MenuBarContent: View {
 
     var body: some View {
         if viewModel.appState == .connected {
-            Text("Connected to \(viewModel.connectedDeviceName ?? "Desktop")")
-            Button("Send Clipboard") {
+            Text("已连接到 \(viewModel.connectedDeviceName ?? "电脑")")
+            Button("发送剪贴板") {
                 viewModel.sendClipboard()
             }
-            Button("Get Clipboard") {
+            Button("获取剪贴板") {
                 viewModel.requestClipboard()
             }
         } else {
-            Text("Not Connected")
+            Text("未连接")
         }
 
         Divider()
 
-        Button("Open Tether") {
+        Button("打开 Tether") {
             openWindow(id: "main")
             NSApp.activate()
         }
         Divider()
-        Button("Quit Tether") {
+        Button("退出 Tether") {
             NSApp.terminate(nil)
         }
         .keyboardShortcut("q")

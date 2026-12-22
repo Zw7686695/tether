@@ -30,21 +30,21 @@ public enum ShareSenderError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .notPaired:
-            return "This device is not paired with a Tether host. Open the Tether app to pair first."
+            return "这台设备尚未与 Tether 主机配对。请先打开 Tether 完成配对。"
         case .noKnownHost:
-            return "No Tether host found. Open the Tether app and connect to your desktop first."
+            return "没有找到 Tether 主机。请先打开 Tether 并连接你的电脑。"
         case .wrongHost:
-            return "A different device answered at that address. Open the Tether app and reconnect to this device first."
+            return "该地址响应的是另一台设备。请先打开 Tether 并重新连接这台设备。"
         case .identityUnavailable:
-            return "TLS identity unavailable. Open the Tether app to initialize it."
+            return "TLS 身份不可用。请打开 Tether 进行初始化。"
         case .connectionFailed(let msg):
-            return "Connection failed: \(msg)"
+            return "连接失败：\(msg)"
         case .timeout:
-            return "Connection timed out. Make sure tetherd is running on your desktop."
+            return "连接超时。请确认电脑上正在运行 tetherd。"
         case .fileTransferFailed(let msg):
-            return "File transfer failed: \(msg)"
+            return "文件传输失败：\(msg)"
         case .clipboardImageUnsupported:
-            return "Update Tether on your computer to copy images."
+            return "请更新电脑上的 Tether 以复制图片。"
         }
     }
 }
@@ -106,7 +106,7 @@ public actor ShareSender {
             if !(await daemonSupportsClipboardImages(via: connection)) {
                 sendResult = .failure(ShareSenderError.clipboardImageUnsupported)
             } else if png.count > 32 * 1024 * 1024 { // same cap the daemon enforces
-                sendResult = .failure(ShareSenderError.fileTransferFailed("Image is too large (32 MB max)."))
+                sendResult = .failure(ShareSenderError.fileTransferFailed("图片太大（最大 32 MB）。"))
             } else {
                 sendResult = await sendFile(data: png, filename: "clipboard.png", clipboard: "set", via: connection)
             }
@@ -319,11 +319,11 @@ public actor ShareSender {
                     if message.status == "success" {
                         continuation.resume(returning: .success(()))
                     } else {
-                        continuation.resume(returning: .failure(ShareSenderError.fileTransferFailed("Your computer could not save \(filename).")))
+                        continuation.resume(returning: .failure(ShareSenderError.fileTransferFailed("你的电脑无法保存 \(filename)。")))
                     }
                 case .error:
                     resumed = true
-                    let msg = message.message ?? "Unknown error from daemon"
+                    let msg = message.message ?? "守护进程返回未知错误"
                     continuation.resume(returning: .failure(ShareSenderError.fileTransferFailed(msg)))
                 default:
                     break
